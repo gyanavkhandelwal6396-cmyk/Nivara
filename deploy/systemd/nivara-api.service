@@ -1,0 +1,20 @@
+[Unit]
+Description=Nivara Autonomous Corporate Financial Controller — API Engine
+After=network.target
+
+[Service]
+Type=simple
+User=nivara
+Group=nivara
+WorkingDirectory=/opt/nivara
+EnvironmentFile=/opt/nivara/.env
+ExecStartPre=/usr/bin/python3 -m src.db_migrations
+ExecStart=/opt/nivara/venv/bin/uvicorn api.app:app --host 0.0.0.0 --port 8000 --workers 4
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

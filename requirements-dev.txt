@@ -1,0 +1,20 @@
+# Nivara — Development & Testing Dependencies
+# Inherits all production dependencies
+-r requirements.txt
+
+# Testing
+pytest==9.1.1
+pytest-cov==7.1.0
+pytest-asyncio==1.4.0
+
+# Linting & formatting
+ruff==0.16.5
+
+# Type checking
+mypy==2.3.1
+
+# Security scanning
+bandit==1.9.4
+
+# Load / performance testing
+locust==2.46.4

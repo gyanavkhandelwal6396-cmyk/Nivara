@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "entries": [
+    {
+      "transaction_id": "HIST_001",
+      "counterparty": "Amazon Web Services",
+      "canonical_vendor": "AWS Cloud",
+      "particulars": "AWS EMEA MONTHLY CLOUD HOSTING INFRASTRUCTURE",
+      "amount": "82450.00",
+      "category": "Software & SaaS",
+      "account_code": "6110",
+      "tds_applicable": false,
+      "verified_by": "Senior Controller"
+    },
+    {
+      "transaction_id": "HIST_002",
+      "counterparty": "WeWork India Management Pvt Ltd",
+      "canonical_vendor": "WeWork India",
+      "particulars": "MONTHLY COWORKING DESK RENT BANGALORE FACILITY",
+      "amount": "185000.00",
+      "category": "Office Rent",
+      "account_code": "6130",
+      "tds_applicable": false,
+      "verified_by": "Senior Controller"
+    },
+    {
+      "transaction_id": "HIST_003",
+      "counterparty": "Shardul Amarchand Mangaldas & Co",
+      "canonical_vendor": "Shardul Amarchand",
+      "particulars": "RETAINER FEES CORPORATE LEGAL ADVISORY",
+      "amount": "75000.00",
+      "category": "Professional Fees",
+      "account_code": "6140",
+      "tds_applicable": true,
+      "tds_section": "194J",
+      "verified_by": "Senior Controller"
+    },
+    {
+      "transaction_id": "HIST_004",
+      "counterparty": "Apple India Private Limited",
+      "canonical_vendor": "Apple India",
+      "particulars": "MACBOOK PRO M3 MAX ENGINEERING WORKSTATION",
+      "amount": "249900.00",
+      "category": "Fixed Assets",
+      "account_code": "1500",
+      "tds_applicable": false,
+      "verified_by": "Senior Controller"
+    },
+    {
+      "transaction_id": "HIST_005",
+      "counterparty": "Google Cloud India",
+      "canonical_vendor": "Google Cloud",
+      "particulars": "GCP BIGQUERY AND KUBERNETES COMPUTE INSTANCES",
+      "amount": "112300.00",
+      "category": "Software & SaaS",
+      "account_code": "6110",
+      "tds_applicable": false,
+      "verified_by": "Senior Controller"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: nivara-ingress
+  namespace: nivara
+  labels:
+    app.kubernetes.io/name: nivara-ingress
+  annotations:
+    kubernetes.io/ingress.class: "nginx"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "86400"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "86400"
+    nginx.ingress.kubernetes.io/websocket-services: "nivara-dashboard-svc"
+    nginx.ingress.kubernetes.io/proxy-body-size: "25m"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  rules:
+    - host: nivara.yourcompany.com
+      http:
+        paths:
+          # Route API requests to FastAPI
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: nivara-api-svc
+                port:
+                  number: 8000
+          # Route OpenAPI docs and healthchecks to FastAPI
+          - path: /docs
+            pathType: Prefix
+            backend:
+              service:
+                name: nivara-api-svc
+                port:
+                  number: 8000
+          - path: /health
+            pathType: Prefix
+            backend:
+              service:
+                name: nivara-api-svc
+                port:
+                  number: 8000
+          - path: /ready
+            pathType: Prefix
+            backend:
+              service:
+                name: nivara-api-svc
+                port:
+                  number: 8000
+          - path: /metrics
+            pathType: Prefix
+            backend:
+              service:
+                name: nivara-api-svc
+                port:
+                  number: 8000
+          # Route UI and WebSocket root to Streamlit Dashboard
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: nivara-dashboard-svc
+                port:
+                  number: 8501
+  tls:
+    - hosts:
+        - nivara.yourcompany.com
+      secretName: nivara-tls-cert

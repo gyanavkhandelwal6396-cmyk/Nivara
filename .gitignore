@@ -1,0 +1,71 @@
+# ──────────────────────────────────────────────────────────
+# Nivara — .gitignore
+# ──────────────────────────────────────────────────────────
+
+# ── Python bytecode & caches ──────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# ── Virtual environments ──────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── IDE / Editor files ────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Environment & Secrets ─────────────────────────────────
+# NEVER commit .env — only .env.example is tracked.
+.env
+.env.local
+.env.production
+.env.development
+.env.test
+.env.*.local
+
+# ── SQLite runtime files ──────────────────────────────────
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# ── Runtime data directories ──────────────────────────────
+data/companies/
+data/logs/
+data/backups/
+data/contexts/
+
+# ── Test & coverage artifacts ─────────────────────────────
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# ── Build & distribution artifacts ────────────────────────
+dist/
+build/
+*.egg-info/
+*.egg
+
+# ── TLS certificates ─────────────────────────────────────
+certs/
+
+# ── OS junk ───────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ── Mypy cache ────────────────────────────────────────────
+.mypy_cache/
+
+# ── Ruff cache ────────────────────────────────────────────
+.ruff_cache/

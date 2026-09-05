@@ -1,0 +1,50 @@
+{
+  "company_id": "test_archive_comp",
+  "exported_at": "2026-09-02T13:23:16.457663+00:00",
+  "chain_verified": true,
+  "total_blocks": 3,
+  "genesis_block_hash": "2d1e60d13ee1953b50e59bddef55b46b00ff099ed712a9b587583282ba42e65c",
+  "head_block_hash": "9a151a47f5303bf25a2ae285bfaaff558db205a11fe1d961d57065c74236b8d0",
+  "blocks": [
+    {
+      "block_id": 0,
+      "timestamp": "2026-01-01T00:00:00Z",
+      "actor": "SYSTEM",
+      "role": "GENESIS",
+      "action": "GENESIS_INITIALIZE",
+      "transaction_id": null,
+      "payload": {
+        "seed": "GENESIS_BLOCK_NIVARA_FINANCE_CLOUD"
+      },
+      "previous_block_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "block_hash": "2d1e60d13ee1953b50e59bddef55b46b00ff099ed712a9b587583282ba42e65c"
+    },
+    {
+      "block_id": 1,
+      "timestamp": "2026-09-02T13:21:27.509044+00:00",
+      "actor": "controller@nivara.ai",
+      "role": "CONTROLLER",
+      "action": "TEST_ACTION_ARCHIVE",
+      "transaction_id": null,
+      "payload": {
+        "note": "Test record for compliance export"
+      },
+      "previous_block_hash": "2d1e60d13ee1953b50e59bddef55b46b00ff099ed712a9b587583282ba42e65c",
+      "block_hash": "c24a66bd63ed06c3f798fadde2c4243dee06c159be9c9018673c667e2912a2ab"
+    },
+    {
+      "block_id": 2,
+      "timestamp": "2026-09-02T13:23:16.454199+00:00",
+      "actor": "controller@nivara.ai",
+      "role": "CONTROLLER",
+      "action": "TEST_ACTION_ARCHIVE",
+      "transaction_id": null,
+      "payload": {
+        "note": "Test record for compliance export"
+      },
+      "previous_block_hash": "c24a66bd63ed06c3f798fadde2c4243dee06c159be9c9018673c667e2912a2ab",
+      "block_hash": "9a151a47f5303bf25a2ae285bfaaff558db205a11fe1d961d57065c74236b8d0"
+    }
+  ],
+  "archive_sha256": "e2f4a1eee77688689258bab092202b5a8087dfa21e9ccb3cce56b0eb031ca8d9"
+}

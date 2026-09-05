@@ -1,0 +1,20 @@
+[Unit]
+Description=Nivara Autonomous Corporate Financial Controller — Streamlit Dashboard
+After=network.target nivara-api.service
+Wants=nivara-api.service
+
+[Service]
+Type=simple
+User=nivara
+Group=nivara
+WorkingDirectory=/opt/nivara
+EnvironmentFile=/opt/nivara/.env
+ExecStart=/opt/nivara/venv/bin/streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

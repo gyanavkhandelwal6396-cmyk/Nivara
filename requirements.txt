@@ -1,0 +1,42 @@
+# Nivara — Production Dependencies (pinned for reproducible builds)
+# Dev/test/lint tools are in requirements-dev.txt
+
+# Core data & validation
+pydantic==2.13.4
+pydantic-settings==2.7.1
+python-dateutil==2.9.0.post0
+numpy==2.5.2
+pandas==3.0.5
+
+# Fuzzy matching engine
+rapidfuzz==3.14.6
+
+# Database
+sqlalchemy==2.0.52
+
+# XML processing
+lxml==6.1.2
+
+# Web frameworks
+fastapi==0.141.1
+uvicorn==0.34.0
+gunicorn==23.0.0
+streamlit==1.62.0
+
+# Visualization
+plotly==7.0.0
+
+# Auth & security
+python-multipart==0.0.32
+pyjwt==2.13.0
+bcrypt==5.0.0
+passlib==1.7.4
+
+# Utilities
+python-dotenv==1.0.1
+openpyxl==3.1.5
+httpx==0.28.1
+cachetools==7.1.8
+
+# Observability
+prometheus-fastapi-instrumentator==8.1.0

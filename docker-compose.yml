@@ -1,0 +1,89 @@
+services:
+  # 1. Reverse Proxy & Gateway (Nginx)
+  proxy:
+    image: nginx:alpine
+    container_name: nivara-proxy
+    restart: unless-stopped
+    ports:
+      - "${NIVARA_PROXY_PORT:-80}:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      api:
+        condition: service_healthy
+      dashboard:
+        condition: service_started
+    networks:
+      - nivara-network
+
+  # 2. FastAPI REST API Backend
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nivara-api
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    command: gunicorn api.app:app -c gunicorn.conf.py
+    ports:
+      - "${NIVARA_API_PORT:-8000}:8000"
+    environment:
+      - NIVARA_ENV=${NIVARA_ENV:-development}
+      - NIVARA_PROJECT_ROOT=/app
+      - NIVARA_DATA_DIR=/app/data
+      - NIVARA_CORS_ORIGINS=${NIVARA_CORS_ORIGINS:-*}
+      - NIVARA_JWT_SECRET_KEY=${NIVARA_JWT_SECRET_KEY:-NIVARA_ENTERPRISE_SECRET_KEY_SUPER_SECURE_2026_9X8Y7Z}
+      - NIVARA_ADMIN_DEFAULT_EMAIL=${NIVARA_ADMIN_DEFAULT_EMAIL:-admin@nivara.ai}
+      - NIVARA_ADMIN_DEFAULT_PASSWORD=${NIVARA_ADMIN_DEFAULT_PASSWORD:-NivaraAdmin2026!}
+    volumes:
+      - nivara-data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - nivara-network
+
+  # 3. Streamlit Interactive Financial Controller Dashboard
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nivara-dashboard
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    command: streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+    ports:
+      - "${NIVARA_DASHBOARD_PORT:-8501}:8501"
+    environment:
+      - NIVARA_ENV=${NIVARA_ENV:-development}
+      - NIVARA_PROJECT_ROOT=/app
+      - NIVARA_DATA_DIR=/app/data
+      - NIVARA_JWT_SECRET_KEY=${NIVARA_JWT_SECRET_KEY:-NIVARA_ENTERPRISE_SECRET_KEY_SUPER_SECURE_2026_9X8Y7Z}
+    volumes:
+      - nivara-data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - nivara-network
+
+volumes:
+  nivara-data:
+    driver: local
+
+networks:
+  nivara-network:
+    driver: bridge

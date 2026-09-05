@@ -1,0 +1,468 @@
+/* Nivara SaaS — Apple-Inspired Modern Fintech Design System
+ * Clean, Spacious, Human-Centric, Premium Frosted Glassmorphism
+ */
+
+:root {
+    /* Apple Cupertino Dark Palette */
+    --apple-bg: #000000;
+    --apple-surface-1: #121216;
+    --apple-surface-2: #1a1a22;
+    --apple-surface-hover: #242430;
+    --apple-glass: rgba(22, 22, 28, 0.72);
+    --apple-glass-border: rgba(255, 255, 255, 0.09);
+    --apple-glass-border-strong: rgba(255, 255, 255, 0.16);
+
+    /* Apple System Colors */
+    --apple-blue: #0071e3;
+    --apple-blue-hover: #0077ed;
+    --apple-green: #30d158;
+    --apple-green-light: #34d399;
+    --apple-amber: #ff9f0a;
+    --apple-red: #ff453a;
+    --apple-purple: #bf5af2;
+    --apple-teal: #64d2ff;
+    --apple-indigo: #5e5ce6;
+
+    /* High-Contrast Legible Typography */
+    --text-primary: #f5f5f7;
+    --text-secondary: #a1a1a6;
+    --text-muted: #86868b;
+    --text-tertiary: #6e6e73;
+
+    /* Apple Squircles & Geometry */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --radius-pill: 9999px;
+
+    /* Depth Shadows */
+    --apple-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+    --apple-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --apple-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
+    --apple-shadow-glow-blue: 0 4px 20px rgba(0, 113, 227, 0.35);
+
+    /* Fonts */
+    --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Base Viewport & High-End Obsidian Canvas */
+[data-testid="stAppViewContainer"] {
+    background-color: var(--apple-bg) !important;
+    background-image: none !important;
+    font-family: var(--font-apple) !important;
+    color: var(--text-primary) !important;
+    letter-spacing: -0.015em;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Keep Streamlit's semantic muted and error colors intact; only normalise type. */
+p, span, div, label, li { font-family: var(--font-apple) !important; }
+
+/* Typography Hierarchy */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-apple) !important;
+    color: #ffffff !important;
+    letter-spacing: -0.025em !important;
+    font-weight: 700 !important;
+}
+
+h1 { font-size: 2.2rem !important; font-weight: 800 !important; }
+h2 { font-size: 1.6rem !important; font-weight: 700 !important; }
+h3 { font-size: 1.25rem !important; font-weight: 600 !important; }
+h4 { font-size: 1.05rem !important; font-weight: 600 !important; }
+
+/* Apple-Style Frosted Glass Cards */
+.glass-panel, .apple-card {
+    background: #161618 !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 1.25rem !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28) !important;
+    transition: border-color 0.2s ease !important;
+}
+
+.glass-panel:hover, .apple-card:hover {
+    border-color: rgba(255, 255, 255, 0.18) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Apple Hero Banner */
+.hero-banner {
+    background: #111113 !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 1.6rem 1.8rem !important;
+    margin-bottom: 1.6rem !important;
+    box-shadow: none !important;
+}
+
+.eyebrow, .sidebar-label {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    margin-top: 0.25rem;
+    color: #ffffff;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.hero-description {
+    margin-top: 0.35rem;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+}
+
+.hero-status {
+    margin-top: 0.25rem;
+    color: var(--apple-green);
+    font-size: 1.15rem;
+    font-weight: 650;
+}
+
+.onboarding-steps {
+    margin-top: 1.25rem;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+}
+
+.onboarding-steps span {
+    color: var(--text-muted);
+    margin: 0 0.45rem;
+}
+
+.stat-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-bottom: 1.25rem;
+}
+
+.stat-card {
+    background: #161618;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+}
+
+.stat-card-label {
+    color: var(--text-muted);
+    font-size: 0.70rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.stat-card-value {
+    margin-top: 0.28rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.stat-card-subtitle {
+    margin-top: 0.2rem;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
+/* Sidebar Customization */
+[data-testid="stSidebar"] {
+    background-color: #0d0d0f !important;
+    border-right: 1px solid var(--apple-glass-border) !important;
+    backdrop-filter: none !important;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    margin: 1.2rem 0 !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] {
+    border-radius: var(--radius-md) !important;
+    padding: 0.6rem 0.9rem !important;
+    margin-bottom: 0.25rem !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    color: var(--text-secondary) !important;
+    font-size: 0.92rem !important;
+    font-weight: 500 !important;
+    border: 1px solid transparent !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"]:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #ffffff !important;
+    transform: translateX(2px) !important;
+}
+
+/* Apple Segmented Controls & Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    padding: 4px !important;
+    border-radius: var(--radius-pill) !important;
+    border: 1px solid var(--apple-glass-border) !important;
+    gap: 4px !important;
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: var(--radius-pill) !important;
+    color: var(--text-secondary) !important;
+    font-weight: 500 !important;
+    font-size: 0.88rem !important;
+    padding: 6px 18px !important;
+    border: none !important;
+    transition: all 0.2s ease !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Apple Primary Pill Button */
+.stButton > button {
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    font-size: 0.92rem !important;
+    padding: 0.55rem 1.4rem !important;
+    letter-spacing: -0.01em !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    background: #252529 !important;
+    color: #ffffff !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: none !important;
+}
+
+.stButton > button:hover {
+    background: #303035 !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+    transform: none !important;
+}
+
+.stButton > button:active {
+    transform: scale(0.98) !important;
+}
+
+/* Keyboard navigation is a first-class Apple-platform interaction. */
+.stButton > button:focus-visible,
+.stTextInput input:focus-visible,
+.stSelectbox [role="combobox"]:focus-visible,
+[data-testid="stPageLink-NavLink"]:focus-visible {
+    outline: 3px solid rgba(10, 132, 255, 0.72) !important;
+    outline-offset: 3px !important;
+}
+
+@media (max-width: 760px) {
+    .nivara-navbar { align-items: flex-start; gap: 12px; padding: 1rem; }
+    .nav-badge { font-size: 0.72rem; padding: 4px 8px; }
+    h1 { font-size: 1.75rem !important; }
+}
+
+.stButton > button[kind="primary"] {
+    background: #0a84ff !important;
+    border: 1px solid #0a84ff !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+.stButton > button[kind="primary"]:hover {
+    background: #409cff !important;
+    box-shadow: none !important;
+}
+
+/* Apple Pill Badges */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: 1px solid transparent;
+}
+
+.badge-emerald {
+    background: rgba(48, 209, 88, 0.15) !important;
+    color: #30d158 !important;
+    border-color: rgba(48, 209, 88, 0.3) !important;
+}
+
+.badge-blue, .badge-cyan {
+    background: rgba(0, 113, 227, 0.16) !important;
+    color: #64d2ff !important;
+    border-color: rgba(0, 113, 227, 0.35) !important;
+}
+
+.badge-indigo {
+    background: rgba(94, 92, 230, 0.16) !important;
+    color: #a5b4fc !important;
+    border-color: rgba(94, 92, 230, 0.35) !important;
+}
+
+.badge-amber {
+    background: rgba(255, 159, 10, 0.16) !important;
+    color: #ff9f0a !important;
+    border-color: rgba(255, 159, 10, 0.35) !important;
+}
+
+.badge-rose {
+    background: rgba(255, 69, 58, 0.16) !important;
+    color: #ff453a !important;
+    border-color: rgba(255, 69, 58, 0.35) !important;
+}
+
+/* Streamlit Native Metric Cards */
+[data-testid="stMetric"] {
+    background: var(--apple-glass) !important;
+    border: 1px solid var(--apple-glass-border) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 1.1rem 1.3rem !important;
+    box-shadow: var(--apple-shadow-sm) !important;
+}
+
+[data-testid="stMetricLabel"] {
+    font-size: 0.8rem !important;
+    color: var(--text-muted) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+}
+
+[data-testid="stMetricValue"] {
+    font-size: 1.7rem !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    font-family: var(--font-mono) !important;
+}
+
+/* Apple Form Inputs */
+.stTextInput > div > div > input,
+.stSelectbox > div > div,
+.stTextArea > div > div > textarea {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--apple-glass-border) !important;
+    border-radius: var(--radius-md) !important;
+    color: #ffffff !important;
+    font-size: 0.92rem !important;
+    padding: 0.55rem 0.9rem !important;
+    transition: all 0.2s ease !important;
+}
+
+.stTextInput > div > div > input:focus,
+.stSelectbox > div > div:focus-within {
+    border-color: var(--apple-blue) !important;
+    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.25) !important;
+}
+
+/* Tables and Dataframes */
+[data-testid="stDataFrame"], .stTable {
+    border-radius: var(--radius-lg) !important;
+    overflow: hidden !important;
+    border: 1px solid var(--apple-glass-border) !important;
+    background: rgba(18, 18, 24, 0.6) !important;
+}
+
+/* Top Navbar Component */
+.nivara-navbar {
+    background: rgba(18, 18, 24, 0.75);
+    backdrop-filter: blur(25px);
+    border: 1px solid var(--apple-glass-border);
+    border-radius: var(--radius-lg);
+    padding: 0.9rem 1.4rem;
+    margin-bottom: 1.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--apple-shadow-sm);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-brand-title {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+}
+
+.nav-brand-subtitle {
+    margin-top: 1px;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+}
+
+.nav-badge {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: var(--radius-pill);
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-badge-status {
+    background: rgba(48, 209, 88, 0.12);
+    border-color: rgba(48, 209, 88, 0.3);
+    color: #30d158;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background-color: #30d158;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px #30d158;
+}
+
+/* Expanders */
+.streamlit-expanderHeader {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-radius: var(--radius-md) !important;
+    border: 1px solid var(--apple-glass-border) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    padding: 0.8rem 1.2rem !important;
+}
+
+.streamlit-expanderContent {
+    background: rgba(18, 18, 24, 0.5) !important;
+    border: 1px solid var(--apple-glass-border) !important;
+    border-top: none !important;
+    border-bottom-left-radius: var(--radius-md) !important;
+    border-bottom-right-radius: var(--radius-md) !important;
+    padding: 1.2rem !important;
+}
+:root { --bg: #000000; --surface: #161618; --border: rgba(255,255,255,.11); --text: #f5f5f7; --muted: #a1a1a6; --blue: #0a84ff; }
+* { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+[data-testid="stAppViewContainer"] { background: var(--bg); color: var(--text); }
+[data-testid="stSidebar"] { background: #0d0d0f; border-right: 1px solid var(--border); }
+.topbar { display:flex; gap:.6rem; align-items:baseline; padding:.55rem 0 1rem; border-bottom:1px solid var(--border); margin-bottom:1.5rem; }
+.topbar strong { font-size:1rem; color:var(--text); }.topbar span { font-size:.82rem; color:var(--muted); }
+h1,h2,h3 { color:var(--text); letter-spacing:-.03em; } h1 { font-size:2rem; }
+[data-testid="stMetric"] { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1rem; box-shadow:none; }
+.status-badge { color:var(--muted); font-size:.82rem; }
+.stButton > button { border-radius:10px; border:1px solid var(--border); background:#252529; color:var(--text); box-shadow:none; }
+.stButton > button[kind="primary"] { background:var(--blue); border-color:var(--blue); }
+.stButton > button:focus-visible, a:focus-visible { outline:3px solid rgba(10,132,255,.7); outline-offset:3px; }
+.stTabs [data-baseweb="tab-list"] { gap:4px; background:transparent; }.stTabs [data-baseweb="tab"] { border-radius:9px; }

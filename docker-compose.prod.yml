@@ -1,0 +1,75 @@
+# Nivara Autonomous Corporate Financial Controller
+# Production Docker Compose Override Configuration
+
+services:
+  proxy:
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.prod.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+        reservations:
+          cpus: "0.2"
+          memory: 128M
+
+  api:
+    restart: always
+    env_file:
+      - .env
+    command: gunicorn api.app:app -c gunicorn.conf.py
+    environment:
+      - NIVARA_ENV=production
+      - NIVARA_PROJECT_ROOT=/app
+      - NIVARA_DATA_DIR=/app/data
+      - NIVARA_CORS_ORIGINS=${NIVARA_CORS_ORIGINS:-https://yourcompany.com}
+      - NIVARA_JWT_SECRET_KEY=${NIVARA_JWT_SECRET_KEY}
+      - NIVARA_ADMIN_DEFAULT_EMAIL=${NIVARA_ADMIN_DEFAULT_EMAIL}
+      - NIVARA_ADMIN_DEFAULT_PASSWORD=${NIVARA_ADMIN_DEFAULT_PASSWORD}
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2048M
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+
+  dashboard:
+    restart: always
+    env_file:
+      - .env
+    environment:
+      - NIVARA_ENV=production
+      - NIVARA_PROJECT_ROOT=/app
+      - NIVARA_DATA_DIR=/app/data
+      - NIVARA_JWT_SECRET_KEY=${NIVARA_JWT_SECRET_KEY}
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2048M
+        reservations:
+          cpus: "0.5"
+          memory: 512M

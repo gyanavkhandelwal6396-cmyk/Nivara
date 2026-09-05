@@ -1,0 +1,57 @@
+# Render Blueprint Specification for Nivara Autonomous Corporate Financial Controller
+# Docs: https://render.com/docs/blueprint-spec
+
+version: "1"
+
+services:
+  # 1. FastAPI Enterprise REST API & Database Worker
+  - type: web
+    name: nivara-api
+    runtime: python
+    region: singapore
+    plan: standard
+    branch: main
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python -m src.db_migrations && uvicorn api.app:app --host 0.0.0.0 --port $PORT --workers 2"
+    healthCheckPath: /health
+    disk:
+      name: nivara-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 10
+    envVars:
+      - key: NIVARA_ENV
+        value: production
+      - key: NIVARA_PROJECT_ROOT
+        value: /opt/render/project/src
+      - key: NIVARA_DATA_DIR
+        value: /opt/render/project/src/data
+      - key: NIVARA_CORS_ORIGINS
+        value: "*"
+      - key: NIVARA_JWT_SECRET_KEY
+        generateValue: true
+      - key: NIVARA_ADMIN_DEFAULT_EMAIL
+        value: admin@nivara.ai
+      - key: NIVARA_ADMIN_DEFAULT_PASSWORD
+        generateValue: true
+
+  # 2. Streamlit Autonomous Financial Controller Dashboard
+  - type: web
+    name: nivara-dashboard
+    runtime: python
+    region: singapore
+    plan: starter
+    branch: main
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "streamlit run dashboard/app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true"
+    envVars:
+      - key: NIVARA_ENV
+        value: production
+      - key: NIVARA_PROJECT_ROOT
+        value: /opt/render/project/src
+      - key: NIVARA_DATA_DIR
+        value: /opt/render/project/src/data
+      - key: NIVARA_JWT_SECRET_KEY
+        fromService:
+          type: web
+          name: nivara-api
+          envVarKey: NIVARA_JWT_SECRET_KEY

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nivara
+  labels:
+    app.kubernetes.io/name: nivara
+    app.kubernetes.io/part-of: nivara-enterprise

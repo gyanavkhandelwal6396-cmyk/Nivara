@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nivara-api
+  namespace: nivara
+  labels:
+    app.kubernetes.io/name: nivara-api
+    app.kubernetes.io/part-of: nivara-enterprise
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: nivara-api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: nivara-api
+    spec:
+      containers:
+        - name: api
+          image: nivara-controller:latest
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn", "api.app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+          ports:
+            - containerPort: 8000
+              name: http-api
+          envFrom:
+            - configMapRef:
+                name: nivara-config
+            - secretRef:
+                name: nivara-secrets
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: 2000m
+              memory: 2048Mi
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+          volumeMounts:
+            - name: nivara-data
+              mountPath: /app/data
+      volumes:
+        - name: nivara-data
+          persistentVolumeClaim:
+            claimName: nivara-data-pvc
