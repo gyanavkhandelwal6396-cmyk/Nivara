@@ -5,7 +5,7 @@
 pydantic==2.13.4
 pydantic-settings==2.7.1
 python-dateutil==2.9.0.post0
-numpy==2.5.2
+numpy==2.4.6
 pandas==3.0.5
 
 # Fuzzy matching engine
